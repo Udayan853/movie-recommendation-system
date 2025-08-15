@@ -1,0 +1,17 @@
+syntax="proto3";
+
+option go_package="./pkg/pb/recommendation";
+
+import "proto/movies.proto";
+
+message GetRecommendationForUserRequest{
+  string id = 1;
+}
+
+message GetRecommendationForUserResponse{
+  repeated Movie movies = 1;
+}
+
+service RecommendationService{
+  rpc GetRecommendation(GetRecommendationForUserRequest) returns (GetRecommendationForUserResponse);
+}
