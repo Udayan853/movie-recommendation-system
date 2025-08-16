@@ -8,18 +8,19 @@ message User{
   string id = 1;
   string name = 2;
   string email = 3;
-  repeated string movies_liked = 4;
+  repeated int32 movies_liked = 4;
   repeated string follows_id = 5;
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp updated_at = 7;
 }
 
 message GetAllUsersRequest{ 
-  int32 record_count = 1;
+  int32 limit = 1;
 }
 
 message GetAllUsersResponse{
   repeated User users = 1;
+  int32 total_count = 2;
 }
 
 message GetUserByIdRequest{
@@ -38,8 +39,28 @@ message GetMoviesLikedByFriendsResponse{
   repeated string movie_ids = 1;
 }
 
+message CreateUserRequest{
+  string name = 1;
+  string email = 2;
+}
+
+message CreateUserResponse{
+  User user = 1;
+}
+
+message LikeAMovieRequest{
+  int32 movie_id = 1;
+  string user_id = 2;
+}
+
+message LikeAMovieResponse{
+  bool success = 1;
+}
+
 service UserService{
   rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
   rpc GetAllUsers(GetAllUsersRequest) returns (GetAllUsersResponse);
   rpc GetMoviesLikedByFriends(GetMoviesLikedByFriendsRequest) returns (GetMoviesLikedByFriendsResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc LikeAMovie(LikeAMovieRequest) returns (LikeAMovieResponse);
 }

@@ -22,6 +22,8 @@ const (
 	UserService_GetUserById_FullMethodName             = "/UserService/GetUserById"
 	UserService_GetAllUsers_FullMethodName             = "/UserService/GetAllUsers"
 	UserService_GetMoviesLikedByFriends_FullMethodName = "/UserService/GetMoviesLikedByFriends"
+	UserService_CreateUser_FullMethodName              = "/UserService/CreateUser"
+	UserService_LikeAMovie_FullMethodName              = "/UserService/LikeAMovie"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -31,6 +33,8 @@ type UserServiceClient interface {
 	GetUserById(ctx context.Context, in *GetUserByIdRequest, opts ...grpc.CallOption) (*GetUserByIdResponse, error)
 	GetAllUsers(ctx context.Context, in *GetAllUsersRequest, opts ...grpc.CallOption) (*GetAllUsersResponse, error)
 	GetMoviesLikedByFriends(ctx context.Context, in *GetMoviesLikedByFriendsRequest, opts ...grpc.CallOption) (*GetMoviesLikedByFriendsResponse, error)
+	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
+	LikeAMovie(ctx context.Context, in *LikeAMovieRequest, opts ...grpc.CallOption) (*LikeAMovieResponse, error)
 }
 
 type userServiceClient struct {
@@ -71,6 +75,26 @@ func (c *userServiceClient) GetMoviesLikedByFriends(ctx context.Context, in *Get
 	return out, nil
 }
 
+func (c *userServiceClient) CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateUserResponse)
+	err := c.cc.Invoke(ctx, UserService_CreateUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) LikeAMovie(ctx context.Context, in *LikeAMovieRequest, opts ...grpc.CallOption) (*LikeAMovieResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LikeAMovieResponse)
+	err := c.cc.Invoke(ctx, UserService_LikeAMovie_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -78,6 +102,8 @@ type UserServiceServer interface {
 	GetUserById(context.Context, *GetUserByIdRequest) (*GetUserByIdResponse, error)
 	GetAllUsers(context.Context, *GetAllUsersRequest) (*GetAllUsersResponse, error)
 	GetMoviesLikedByFriends(context.Context, *GetMoviesLikedByFriendsRequest) (*GetMoviesLikedByFriendsResponse, error)
+	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
+	LikeAMovie(context.Context, *LikeAMovieRequest) (*LikeAMovieResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -96,6 +122,12 @@ func (UnimplementedUserServiceServer) GetAllUsers(context.Context, *GetAllUsersR
 }
 func (UnimplementedUserServiceServer) GetMoviesLikedByFriends(context.Context, *GetMoviesLikedByFriendsRequest) (*GetMoviesLikedByFriendsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMoviesLikedByFriends not implemented")
+}
+func (UnimplementedUserServiceServer) CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateUser not implemented")
+}
+func (UnimplementedUserServiceServer) LikeAMovie(context.Context, *LikeAMovieRequest) (*LikeAMovieResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LikeAMovie not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -172,6 +204,42 @@ func _UserService_GetMoviesLikedByFriends_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_CreateUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CreateUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CreateUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CreateUser(ctx, req.(*CreateUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_LikeAMovie_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LikeAMovieRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).LikeAMovie(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_LikeAMovie_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).LikeAMovie(ctx, req.(*LikeAMovieRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +258,14 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMoviesLikedByFriends",
 			Handler:    _UserService_GetMoviesLikedByFriends_Handler,
+		},
+		{
+			MethodName: "CreateUser",
+			Handler:    _UserService_CreateUser_Handler,
+		},
+		{
+			MethodName: "LikeAMovie",
+			Handler:    _UserService_LikeAMovie_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

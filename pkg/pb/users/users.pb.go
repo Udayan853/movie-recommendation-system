@@ -27,7 +27,7 @@ type User struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
-	MoviesLiked   []string               `protobuf:"bytes,4,rep,name=movies_liked,json=moviesLiked,proto3" json:"movies_liked,omitempty"`
+	MoviesLiked   []int32                `protobuf:"varint,4,rep,packed,name=movies_liked,json=moviesLiked,proto3" json:"movies_liked,omitempty"`
 	FollowsId     []string               `protobuf:"bytes,5,rep,name=follows_id,json=followsId,proto3" json:"follows_id,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -86,7 +86,7 @@ func (x *User) GetEmail() string {
 	return ""
 }
 
-func (x *User) GetMoviesLiked() []string {
+func (x *User) GetMoviesLiked() []int32 {
 	if x != nil {
 		return x.MoviesLiked
 	}
@@ -116,7 +116,7 @@ func (x *User) GetUpdatedAt() *timestamppb.Timestamp {
 
 type GetAllUsersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	RecordCount   int32                  `protobuf:"varint,1,opt,name=record_count,json=recordCount,proto3" json:"record_count,omitempty"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -151,9 +151,9 @@ func (*GetAllUsersRequest) Descriptor() ([]byte, []int) {
 	return file_proto_users_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GetAllUsersRequest) GetRecordCount() int32 {
+func (x *GetAllUsersRequest) GetLimit() int32 {
 	if x != nil {
-		return x.RecordCount
+		return x.Limit
 	}
 	return 0
 }
@@ -161,6 +161,7 @@ func (x *GetAllUsersRequest) GetRecordCount() int32 {
 type GetAllUsersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Users         []*User                `protobuf:"bytes,1,rep,name=users,proto3" json:"users,omitempty"`
+	TotalCount    int32                  `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -200,6 +201,13 @@ func (x *GetAllUsersResponse) GetUsers() []*User {
 		return x.Users
 	}
 	return nil
+}
+
+func (x *GetAllUsersResponse) GetTotalCount() int32 {
+	if x != nil {
+		return x.TotalCount
+	}
+	return 0
 }
 
 type GetUserByIdRequest struct {
@@ -378,6 +386,198 @@ func (x *GetMoviesLikedByFriendsResponse) GetMovieIds() []string {
 	return nil
 }
 
+type CreateUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateUserRequest) Reset() {
+	*x = CreateUserRequest{}
+	mi := &file_proto_users_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateUserRequest) ProtoMessage() {}
+
+func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_users_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
+func (*CreateUserRequest) Descriptor() ([]byte, []int) {
+	return file_proto_users_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CreateUserRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateUserRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type CreateUserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateUserResponse) Reset() {
+	*x = CreateUserResponse{}
+	mi := &file_proto_users_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateUserResponse) ProtoMessage() {}
+
+func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_users_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateUserResponse.ProtoReflect.Descriptor instead.
+func (*CreateUserResponse) Descriptor() ([]byte, []int) {
+	return file_proto_users_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CreateUserResponse) GetUser() *User {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+type LikeAMovieRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MovieId       int32                  `protobuf:"varint,1,opt,name=movie_id,json=movieId,proto3" json:"movie_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LikeAMovieRequest) Reset() {
+	*x = LikeAMovieRequest{}
+	mi := &file_proto_users_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LikeAMovieRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LikeAMovieRequest) ProtoMessage() {}
+
+func (x *LikeAMovieRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_users_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LikeAMovieRequest.ProtoReflect.Descriptor instead.
+func (*LikeAMovieRequest) Descriptor() ([]byte, []int) {
+	return file_proto_users_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *LikeAMovieRequest) GetMovieId() int32 {
+	if x != nil {
+		return x.MovieId
+	}
+	return 0
+}
+
+func (x *LikeAMovieRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type LikeAMovieResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LikeAMovieResponse) Reset() {
+	*x = LikeAMovieResponse{}
+	mi := &file_proto_users_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LikeAMovieResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LikeAMovieResponse) ProtoMessage() {}
+
+func (x *LikeAMovieResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_users_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LikeAMovieResponse.ProtoReflect.Descriptor instead.
+func (*LikeAMovieResponse) Descriptor() ([]byte, []int) {
+	return file_proto_users_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *LikeAMovieResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
 var File_proto_users_proto protoreflect.FileDescriptor
 
 const file_proto_users_proto_rawDesc = "" +
@@ -387,17 +587,19 @@ const file_proto_users_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12!\n" +
-	"\fmovies_liked\x18\x04 \x03(\tR\vmoviesLiked\x12\x1d\n" +
+	"\fmovies_liked\x18\x04 \x03(\x05R\vmoviesLiked\x12\x1d\n" +
 	"\n" +
 	"follows_id\x18\x05 \x03(\tR\tfollowsId\x129\n" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"7\n" +
-	"\x12GetAllUsersRequest\x12!\n" +
-	"\frecord_count\x18\x01 \x01(\x05R\vrecordCount\"2\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"*\n" +
+	"\x12GetAllUsersRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"S\n" +
 	"\x13GetAllUsersResponse\x12\x1b\n" +
-	"\x05users\x18\x01 \x03(\v2\x05.UserR\x05users\"$\n" +
+	"\x05users\x18\x01 \x03(\v2\x05.UserR\x05users\x12\x1f\n" +
+	"\vtotal_count\x18\x02 \x01(\x05R\n" +
+	"totalCount\"$\n" +
 	"\x12GetUserByIdRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"0\n" +
 	"\x13GetUserByIdResponse\x12\x19\n" +
@@ -405,11 +607,25 @@ const file_proto_users_proto_rawDesc = "" +
 	"\x1eGetMoviesLikedByFriendsRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\">\n" +
 	"\x1fGetMoviesLikedByFriendsResponse\x12\x1b\n" +
-	"\tmovie_ids\x18\x01 \x03(\tR\bmovieIds2\xdf\x01\n" +
+	"\tmovie_ids\x18\x01 \x03(\tR\bmovieIds\"=\n" +
+	"\x11CreateUserRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05email\x18\x02 \x01(\tR\x05email\"/\n" +
+	"\x12CreateUserResponse\x12\x19\n" +
+	"\x04user\x18\x01 \x01(\v2\x05.UserR\x04user\"G\n" +
+	"\x11LikeAMovieRequest\x12\x19\n" +
+	"\bmovie_id\x18\x01 \x01(\x05R\amovieId\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\".\n" +
+	"\x12LikeAMovieResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess2\xcd\x02\n" +
 	"\vUserService\x128\n" +
 	"\vGetUserById\x12\x13.GetUserByIdRequest\x1a\x14.GetUserByIdResponse\x128\n" +
 	"\vGetAllUsers\x12\x13.GetAllUsersRequest\x1a\x14.GetAllUsersResponse\x12\\\n" +
-	"\x17GetMoviesLikedByFriends\x12\x1f.GetMoviesLikedByFriendsRequest\x1a .GetMoviesLikedByFriendsResponseB\x0eZ\fpkg/pb/usersb\x06proto3"
+	"\x17GetMoviesLikedByFriends\x12\x1f.GetMoviesLikedByFriendsRequest\x1a .GetMoviesLikedByFriendsResponse\x125\n" +
+	"\n" +
+	"CreateUser\x12\x12.CreateUserRequest\x1a\x13.CreateUserResponse\x125\n" +
+	"\n" +
+	"LikeAMovie\x12\x12.LikeAMovieRequest\x1a\x13.LikeAMovieResponseB\x0eZ\fpkg/pb/usersb\x06proto3"
 
 var (
 	file_proto_users_proto_rawDescOnce sync.Once
@@ -423,7 +639,7 @@ func file_proto_users_proto_rawDescGZIP() []byte {
 	return file_proto_users_proto_rawDescData
 }
 
-var file_proto_users_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_proto_users_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_proto_users_proto_goTypes = []any{
 	(*User)(nil),                            // 0: User
 	(*GetAllUsersRequest)(nil),              // 1: GetAllUsersRequest
@@ -432,24 +648,33 @@ var file_proto_users_proto_goTypes = []any{
 	(*GetUserByIdResponse)(nil),             // 4: GetUserByIdResponse
 	(*GetMoviesLikedByFriendsRequest)(nil),  // 5: GetMoviesLikedByFriendsRequest
 	(*GetMoviesLikedByFriendsResponse)(nil), // 6: GetMoviesLikedByFriendsResponse
-	(*timestamppb.Timestamp)(nil),           // 7: google.protobuf.Timestamp
+	(*CreateUserRequest)(nil),               // 7: CreateUserRequest
+	(*CreateUserResponse)(nil),              // 8: CreateUserResponse
+	(*LikeAMovieRequest)(nil),               // 9: LikeAMovieRequest
+	(*LikeAMovieResponse)(nil),              // 10: LikeAMovieResponse
+	(*timestamppb.Timestamp)(nil),           // 11: google.protobuf.Timestamp
 }
 var file_proto_users_proto_depIdxs = []int32{
-	7, // 0: User.created_at:type_name -> google.protobuf.Timestamp
-	7, // 1: User.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 2: GetAllUsersResponse.users:type_name -> User
-	0, // 3: GetUserByIdResponse.user:type_name -> User
-	3, // 4: UserService.GetUserById:input_type -> GetUserByIdRequest
-	1, // 5: UserService.GetAllUsers:input_type -> GetAllUsersRequest
-	5, // 6: UserService.GetMoviesLikedByFriends:input_type -> GetMoviesLikedByFriendsRequest
-	4, // 7: UserService.GetUserById:output_type -> GetUserByIdResponse
-	2, // 8: UserService.GetAllUsers:output_type -> GetAllUsersResponse
-	6, // 9: UserService.GetMoviesLikedByFriends:output_type -> GetMoviesLikedByFriendsResponse
-	7, // [7:10] is the sub-list for method output_type
-	4, // [4:7] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	11, // 0: User.created_at:type_name -> google.protobuf.Timestamp
+	11, // 1: User.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 2: GetAllUsersResponse.users:type_name -> User
+	0,  // 3: GetUserByIdResponse.user:type_name -> User
+	0,  // 4: CreateUserResponse.user:type_name -> User
+	3,  // 5: UserService.GetUserById:input_type -> GetUserByIdRequest
+	1,  // 6: UserService.GetAllUsers:input_type -> GetAllUsersRequest
+	5,  // 7: UserService.GetMoviesLikedByFriends:input_type -> GetMoviesLikedByFriendsRequest
+	7,  // 8: UserService.CreateUser:input_type -> CreateUserRequest
+	9,  // 9: UserService.LikeAMovie:input_type -> LikeAMovieRequest
+	4,  // 10: UserService.GetUserById:output_type -> GetUserByIdResponse
+	2,  // 11: UserService.GetAllUsers:output_type -> GetAllUsersResponse
+	6,  // 12: UserService.GetMoviesLikedByFriends:output_type -> GetMoviesLikedByFriendsResponse
+	8,  // 13: UserService.CreateUser:output_type -> CreateUserResponse
+	10, // 14: UserService.LikeAMovie:output_type -> LikeAMovieResponse
+	10, // [10:15] is the sub-list for method output_type
+	5,  // [5:10] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_proto_users_proto_init() }
@@ -463,7 +688,7 @@ func file_proto_users_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_users_proto_rawDesc), len(file_proto_users_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
