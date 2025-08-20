@@ -2,25 +2,21 @@ syntax = "proto3";
 
 option go_package = "pkg/pb/users";
 
-import "google/protobuf/timestamp.proto";
-
 message User{
   string id = 1;
   string name = 2;
   string email = 3;
   repeated int32 movies_liked = 4;
   repeated string follows_id = 5;
-  google.protobuf.Timestamp created_at = 6;
-  google.protobuf.Timestamp updated_at = 7;
 }
 
 message GetAllUsersRequest{ 
-  int32 limit = 1;
+  int64 limit = 1;
 }
 
 message GetAllUsersResponse{
   repeated User users = 1;
-  int32 total_count = 2;
+  int64 total_count = 2;
 }
 
 message GetUserByIdRequest{
@@ -36,7 +32,7 @@ message GetMoviesLikedByFriendsRequest{
 }
 
 message GetMoviesLikedByFriendsResponse{
-  repeated string movie_ids = 1;
+  repeated int32 movie_ids = 1;
 }
 
 message CreateUserRequest{
@@ -57,10 +53,20 @@ message LikeAMovieResponse{
   bool success = 1;
 }
 
+message FollowUserRequest{
+  string id = 1;
+  string follow_id = 2;
+}
+
+message FollowUserResponse{
+  bool success = 1;
+}
+
 service UserService{
   rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
   rpc GetAllUsers(GetAllUsersRequest) returns (GetAllUsersResponse);
   rpc GetMoviesLikedByFriends(GetMoviesLikedByFriendsRequest) returns (GetMoviesLikedByFriendsResponse);
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc FollowUser(FollowUserRequest) returns (FollowUserResponse);
   rpc LikeAMovie(LikeAMovieRequest) returns (LikeAMovieResponse);
 }

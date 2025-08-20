@@ -9,7 +9,6 @@ package movies
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -27,8 +26,6 @@ type Movie struct {
 	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Genre         string                 `protobuf:"bytes,3,opt,name=genre,proto3" json:"genre,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -82,20 +79,6 @@ func (x *Movie) GetGenre() string {
 		return x.Genre
 	}
 	return ""
-}
-
-func (x *Movie) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *Movie) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
 }
 
 type GetAllMoviesRequest struct {
@@ -374,15 +357,11 @@ var File_proto_movies_proto protoreflect.FileDescriptor
 
 const file_proto_movies_proto_rawDesc = "" +
 	"\n" +
-	"\x12proto/movies.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb7\x01\n" +
+	"\x12proto/movies.proto\"A\n" +
 	"\x05Movie\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05genre\x18\x03 \x01(\tR\x05genre\x129\n" +
-	"\n" +
-	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
-	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"8\n" +
+	"\x05genre\x18\x03 \x01(\tR\x05genre\"8\n" +
 	"\x13GetAllMoviesRequest\x12!\n" +
 	"\frecord_count\x18\x01 \x01(\x05R\vrecordCount\"6\n" +
 	"\x14GetAllMoviesResponse\x12\x1e\n" +
@@ -415,32 +394,29 @@ func file_proto_movies_proto_rawDescGZIP() []byte {
 
 var file_proto_movies_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_proto_movies_proto_goTypes = []any{
-	(*Movie)(nil),                 // 0: Movie
-	(*GetAllMoviesRequest)(nil),   // 1: GetAllMoviesRequest
-	(*GetAllMoviesResponse)(nil),  // 2: GetAllMoviesResponse
-	(*GetMovieByIdRequest)(nil),   // 3: GetMovieByIdRequest
-	(*GetMovieByIdResponse)(nil),  // 4: GetMovieByIdResponse
-	(*CreateMovieRequest)(nil),    // 5: CreateMovieRequest
-	(*CreateMovieResponse)(nil),   // 6: CreateMovieResponse
-	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(*Movie)(nil),                // 0: Movie
+	(*GetAllMoviesRequest)(nil),  // 1: GetAllMoviesRequest
+	(*GetAllMoviesResponse)(nil), // 2: GetAllMoviesResponse
+	(*GetMovieByIdRequest)(nil),  // 3: GetMovieByIdRequest
+	(*GetMovieByIdResponse)(nil), // 4: GetMovieByIdResponse
+	(*CreateMovieRequest)(nil),   // 5: CreateMovieRequest
+	(*CreateMovieResponse)(nil),  // 6: CreateMovieResponse
 }
 var file_proto_movies_proto_depIdxs = []int32{
-	7, // 0: Movie.created_at:type_name -> google.protobuf.Timestamp
-	7, // 1: Movie.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 2: GetAllMoviesResponse.movies:type_name -> Movie
-	0, // 3: GetMovieByIdResponse.movie:type_name -> Movie
-	0, // 4: CreateMovieResponse.movie:type_name -> Movie
-	3, // 5: MoviesService.GetMovieById:input_type -> GetMovieByIdRequest
-	1, // 6: MoviesService.GetAllMovies:input_type -> GetAllMoviesRequest
-	5, // 7: MoviesService.CreateMovie:input_type -> CreateMovieRequest
-	4, // 8: MoviesService.GetMovieById:output_type -> GetMovieByIdResponse
-	2, // 9: MoviesService.GetAllMovies:output_type -> GetAllMoviesResponse
-	6, // 10: MoviesService.CreateMovie:output_type -> CreateMovieResponse
-	8, // [8:11] is the sub-list for method output_type
-	5, // [5:8] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	0, // 0: GetAllMoviesResponse.movies:type_name -> Movie
+	0, // 1: GetMovieByIdResponse.movie:type_name -> Movie
+	0, // 2: CreateMovieResponse.movie:type_name -> Movie
+	3, // 3: MoviesService.GetMovieById:input_type -> GetMovieByIdRequest
+	1, // 4: MoviesService.GetAllMovies:input_type -> GetAllMoviesRequest
+	5, // 5: MoviesService.CreateMovie:input_type -> CreateMovieRequest
+	4, // 6: MoviesService.GetMovieById:output_type -> GetMovieByIdResponse
+	2, // 7: MoviesService.GetAllMovies:output_type -> GetAllMoviesResponse
+	6, // 8: MoviesService.CreateMovie:output_type -> CreateMovieResponse
+	6, // [6:9] is the sub-list for method output_type
+	3, // [3:6] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_proto_movies_proto_init() }

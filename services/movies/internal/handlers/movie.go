@@ -3,7 +3,6 @@ package handlers
 import (
 	"errors"
 	"context"
-	"google.golang.org/protobuf/types/known/timestamppb"
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/movies"
 	"github.com/Udayan853/movie-recommendation-system/services/movies/internal/config"
 	"github.com/Udayan853/movie-recommendation-system/services/movies/internal/database"
@@ -33,8 +32,6 @@ func (m *MovieServiceImplementation) GetMovieById(ctx context.Context, r *movies
 			Id: int32(result.ID),
 			Name: result.Name,
 			Genre: result.Genre,
-			CreatedAt: timestamppb.New(result.CreatedAt),
-			UpdatedAt:timestamppb.New(result.UpdatedAt),
 		},
 	}
 
@@ -54,8 +51,6 @@ func (m *MovieServiceImplementation) GetAllMovies(ctx context.Context, _ *movies
 			Id: int32(curMovie.ID),
 			Name: curMovie.Name,
 			Genre: curMovie.Genre,
-			CreatedAt: timestamppb.New(curMovie.CreatedAt),
-			UpdatedAt: timestamppb.New(curMovie.UpdatedAt),
 		}
 	}
 
@@ -82,8 +77,6 @@ func (m *MovieServiceImplementation) CreateMovie(ctx context.Context, r *movies.
 			Id: int32(createPayload.ID),
 			Name: createPayload.Name,
 			Genre: createPayload.Genre,
-			CreatedAt: timestamppb.New(createPayload.CreatedAt),
-			UpdatedAt: timestamppb.New(createPayload.UpdatedAt),
 		},
 	}
 
@@ -96,4 +89,3 @@ func NewMovieService(conf *config.Config, db *database.DBX) MovieServiceImplemen
 		DB: db,
 	}
 }
-
