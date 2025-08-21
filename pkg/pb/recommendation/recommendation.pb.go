@@ -7,9 +7,9 @@
 package recommendation
 
 import (
+	movies "github.com/Udayan853/movie-recommendation-system/pkg/pb/movies"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	movies "pkg/pb/movies"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -120,7 +120,7 @@ const file_proto_recommendation_proto_rawDesc = "" +
 	" GetRecommendationForUserResponse\x12\x1e\n" +
 	"\x06movies\x18\x01 \x03(\v2\x06.MovieR\x06movies2q\n" +
 	"\x15RecommendationService\x12X\n" +
-	"\x11GetRecommendation\x12 .GetRecommendationForUserRequest\x1a!.GetRecommendationForUserResponseB\x19Z\x17./pkg/pb/recommendationb\x06proto3"
+	"\x11GetRecommendation\x12 .GetRecommendationForUserRequest\x1a!.GetRecommendationForUserResponseBHZFgithub.com/Udayan853/movie-recommendation-system/pkg/pb/recommendationb\x06proto3"
 
 var (
 	file_proto_recommendation_proto_rawDescOnce sync.Once

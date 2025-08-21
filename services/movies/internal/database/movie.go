@@ -29,3 +29,12 @@ func (d *DBX) GetAllMovies(ctx context.Context) ([]Movie, error){
 	}
 	return movies, nil
 }
+
+func (d *DBX) GetAllMoviesByIds(ctx context.Context, ids []int32)([]Movie, error){
+	movies := []Movie{}
+	result := d.Queries.WithContext(ctx).Where(ids).Find(&movies)
+	if result.Error != nil{
+		return nil, result.Error
+	}
+	return movies, nil
+}

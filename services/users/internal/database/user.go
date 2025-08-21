@@ -132,7 +132,8 @@ func buildMovieAggregationPipeline(id bson.ObjectID) mongo.Pipeline{
         }}},
         {{"$project", bson.M{
             "_id": 0,
-            "movies_liked": bson.M{
+			"user_movies_liked": "$movies_liked",
+            "friends_movies": bson.M{
                 "$reduce": bson.M{
                     "input":        "$followed_users.movies_liked",
                     "initialValue": bson.A{},
@@ -142,7 +143,13 @@ func buildMovieAggregationPipeline(id bson.ObjectID) mongo.Pipeline{
                 },
             },
         }}},
-    }
+		{{"$project", bson.M{
+			"_id": 0,
+			"recommended_movies": bson.M{
+				"$setDifference": bson.A{"$friends_movies", "$user_movies_liked"},
+			},
+		}}},
+	}
 
 	return pipeline
 }

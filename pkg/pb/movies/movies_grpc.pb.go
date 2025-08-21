@@ -19,9 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MoviesService_GetMovieById_FullMethodName = "/MoviesService/GetMovieById"
-	MoviesService_GetAllMovies_FullMethodName = "/MoviesService/GetAllMovies"
-	MoviesService_CreateMovie_FullMethodName  = "/MoviesService/CreateMovie"
+	MoviesService_GetMovieById_FullMethodName      = "/MoviesService/GetMovieById"
+	MoviesService_GetAllMovies_FullMethodName      = "/MoviesService/GetAllMovies"
+	MoviesService_CreateMovie_FullMethodName       = "/MoviesService/CreateMovie"
+	MoviesService_GetAllMoviesByIds_FullMethodName = "/MoviesService/GetAllMoviesByIds"
 )
 
 // MoviesServiceClient is the client API for MoviesService service.
@@ -31,6 +32,7 @@ type MoviesServiceClient interface {
 	GetMovieById(ctx context.Context, in *GetMovieByIdRequest, opts ...grpc.CallOption) (*GetMovieByIdResponse, error)
 	GetAllMovies(ctx context.Context, in *GetAllMoviesRequest, opts ...grpc.CallOption) (*GetAllMoviesResponse, error)
 	CreateMovie(ctx context.Context, in *CreateMovieRequest, opts ...grpc.CallOption) (*CreateMovieResponse, error)
+	GetAllMoviesByIds(ctx context.Context, in *GetAllMoviesByIdsRequest, opts ...grpc.CallOption) (*GetAllMoviesByIdsResponse, error)
 }
 
 type moviesServiceClient struct {
@@ -71,6 +73,16 @@ func (c *moviesServiceClient) CreateMovie(ctx context.Context, in *CreateMovieRe
 	return out, nil
 }
 
+func (c *moviesServiceClient) GetAllMoviesByIds(ctx context.Context, in *GetAllMoviesByIdsRequest, opts ...grpc.CallOption) (*GetAllMoviesByIdsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAllMoviesByIdsResponse)
+	err := c.cc.Invoke(ctx, MoviesService_GetAllMoviesByIds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MoviesServiceServer is the server API for MoviesService service.
 // All implementations must embed UnimplementedMoviesServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type MoviesServiceServer interface {
 	GetMovieById(context.Context, *GetMovieByIdRequest) (*GetMovieByIdResponse, error)
 	GetAllMovies(context.Context, *GetAllMoviesRequest) (*GetAllMoviesResponse, error)
 	CreateMovie(context.Context, *CreateMovieRequest) (*CreateMovieResponse, error)
+	GetAllMoviesByIds(context.Context, *GetAllMoviesByIdsRequest) (*GetAllMoviesByIdsResponse, error)
 	mustEmbedUnimplementedMoviesServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedMoviesServiceServer) GetAllMovies(context.Context, *GetAllMov
 }
 func (UnimplementedMoviesServiceServer) CreateMovie(context.Context, *CreateMovieRequest) (*CreateMovieResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateMovie not implemented")
+}
+func (UnimplementedMoviesServiceServer) GetAllMoviesByIds(context.Context, *GetAllMoviesByIdsRequest) (*GetAllMoviesByIdsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAllMoviesByIds not implemented")
 }
 func (UnimplementedMoviesServiceServer) mustEmbedUnimplementedMoviesServiceServer() {}
 func (UnimplementedMoviesServiceServer) testEmbeddedByValue()                       {}
@@ -172,6 +188,24 @@ func _MoviesService_CreateMovie_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MoviesService_GetAllMoviesByIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAllMoviesByIdsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MoviesServiceServer).GetAllMoviesByIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MoviesService_GetAllMoviesByIds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MoviesServiceServer).GetAllMoviesByIds(ctx, req.(*GetAllMoviesByIdsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MoviesService_ServiceDesc is the grpc.ServiceDesc for MoviesService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +224,10 @@ var MoviesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateMovie",
 			Handler:    _MoviesService_CreateMovie_Handler,
+		},
+		{
+			MethodName: "GetAllMoviesByIds",
+			Handler:    _MoviesService_GetAllMoviesByIds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

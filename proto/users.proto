@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "pkg/pb/users";
+option go_package = "github.com/Udayan853/movie-recommendation-system/pkg/pb/users";
 
 message User{
   string id = 1;

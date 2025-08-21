@@ -353,6 +353,94 @@ func (x *CreateMovieResponse) GetMovie() *Movie {
 	return nil
 }
 
+type GetAllMoviesByIdsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []int32                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAllMoviesByIdsRequest) Reset() {
+	*x = GetAllMoviesByIdsRequest{}
+	mi := &file_proto_movies_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAllMoviesByIdsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAllMoviesByIdsRequest) ProtoMessage() {}
+
+func (x *GetAllMoviesByIdsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_movies_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAllMoviesByIdsRequest.ProtoReflect.Descriptor instead.
+func (*GetAllMoviesByIdsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_movies_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetAllMoviesByIdsRequest) GetIds() []int32 {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type GetAllMoviesByIdsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Movies        []*Movie               `protobuf:"bytes,1,rep,name=movies,proto3" json:"movies,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetAllMoviesByIdsResponse) Reset() {
+	*x = GetAllMoviesByIdsResponse{}
+	mi := &file_proto_movies_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetAllMoviesByIdsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetAllMoviesByIdsResponse) ProtoMessage() {}
+
+func (x *GetAllMoviesByIdsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_movies_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetAllMoviesByIdsResponse.ProtoReflect.Descriptor instead.
+func (*GetAllMoviesByIdsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_movies_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetAllMoviesByIdsResponse) GetMovies() []*Movie {
+	if x != nil {
+		return x.Movies
+	}
+	return nil
+}
+
 var File_proto_movies_proto protoreflect.FileDescriptor
 
 const file_proto_movies_proto_rawDesc = "" +
@@ -374,11 +462,16 @@ const file_proto_movies_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05genre\x18\x02 \x01(\tR\x05genre\"3\n" +
 	"\x13CreateMovieResponse\x12\x1c\n" +
-	"\x05movie\x18\x01 \x01(\v2\x06.MovieR\x05movie2\xc3\x01\n" +
+	"\x05movie\x18\x01 \x01(\v2\x06.MovieR\x05movie\",\n" +
+	"\x18GetAllMoviesByIdsRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\x05R\x03ids\";\n" +
+	"\x19GetAllMoviesByIdsResponse\x12\x1e\n" +
+	"\x06movies\x18\x01 \x03(\v2\x06.MovieR\x06movies2\x8f\x02\n" +
 	"\rMoviesService\x12;\n" +
 	"\fGetMovieById\x12\x14.GetMovieByIdRequest\x1a\x15.GetMovieByIdResponse\x12;\n" +
 	"\fGetAllMovies\x12\x14.GetAllMoviesRequest\x1a\x15.GetAllMoviesResponse\x128\n" +
-	"\vCreateMovie\x12\x13.CreateMovieRequest\x1a\x14.CreateMovieResponseB\x0fZ\rpkg/pb/moviesb\x06proto3"
+	"\vCreateMovie\x12\x13.CreateMovieRequest\x1a\x14.CreateMovieResponse\x12J\n" +
+	"\x11GetAllMoviesByIds\x12\x19.GetAllMoviesByIdsRequest\x1a\x1a.GetAllMoviesByIdsResponseB@Z>github.com/Udayan853/movie-recommendation-system/pkg/pb/moviesb\x06proto3"
 
 var (
 	file_proto_movies_proto_rawDescOnce sync.Once
@@ -392,31 +485,36 @@ func file_proto_movies_proto_rawDescGZIP() []byte {
 	return file_proto_movies_proto_rawDescData
 }
 
-var file_proto_movies_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_proto_movies_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_proto_movies_proto_goTypes = []any{
-	(*Movie)(nil),                // 0: Movie
-	(*GetAllMoviesRequest)(nil),  // 1: GetAllMoviesRequest
-	(*GetAllMoviesResponse)(nil), // 2: GetAllMoviesResponse
-	(*GetMovieByIdRequest)(nil),  // 3: GetMovieByIdRequest
-	(*GetMovieByIdResponse)(nil), // 4: GetMovieByIdResponse
-	(*CreateMovieRequest)(nil),   // 5: CreateMovieRequest
-	(*CreateMovieResponse)(nil),  // 6: CreateMovieResponse
+	(*Movie)(nil),                     // 0: Movie
+	(*GetAllMoviesRequest)(nil),       // 1: GetAllMoviesRequest
+	(*GetAllMoviesResponse)(nil),      // 2: GetAllMoviesResponse
+	(*GetMovieByIdRequest)(nil),       // 3: GetMovieByIdRequest
+	(*GetMovieByIdResponse)(nil),      // 4: GetMovieByIdResponse
+	(*CreateMovieRequest)(nil),        // 5: CreateMovieRequest
+	(*CreateMovieResponse)(nil),       // 6: CreateMovieResponse
+	(*GetAllMoviesByIdsRequest)(nil),  // 7: GetAllMoviesByIdsRequest
+	(*GetAllMoviesByIdsResponse)(nil), // 8: GetAllMoviesByIdsResponse
 }
 var file_proto_movies_proto_depIdxs = []int32{
 	0, // 0: GetAllMoviesResponse.movies:type_name -> Movie
 	0, // 1: GetMovieByIdResponse.movie:type_name -> Movie
 	0, // 2: CreateMovieResponse.movie:type_name -> Movie
-	3, // 3: MoviesService.GetMovieById:input_type -> GetMovieByIdRequest
-	1, // 4: MoviesService.GetAllMovies:input_type -> GetAllMoviesRequest
-	5, // 5: MoviesService.CreateMovie:input_type -> CreateMovieRequest
-	4, // 6: MoviesService.GetMovieById:output_type -> GetMovieByIdResponse
-	2, // 7: MoviesService.GetAllMovies:output_type -> GetAllMoviesResponse
-	6, // 8: MoviesService.CreateMovie:output_type -> CreateMovieResponse
-	6, // [6:9] is the sub-list for method output_type
-	3, // [3:6] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0, // 3: GetAllMoviesByIdsResponse.movies:type_name -> Movie
+	3, // 4: MoviesService.GetMovieById:input_type -> GetMovieByIdRequest
+	1, // 5: MoviesService.GetAllMovies:input_type -> GetAllMoviesRequest
+	5, // 6: MoviesService.CreateMovie:input_type -> CreateMovieRequest
+	7, // 7: MoviesService.GetAllMoviesByIds:input_type -> GetAllMoviesByIdsRequest
+	4, // 8: MoviesService.GetMovieById:output_type -> GetMovieByIdResponse
+	2, // 9: MoviesService.GetAllMovies:output_type -> GetAllMoviesResponse
+	6, // 10: MoviesService.CreateMovie:output_type -> CreateMovieResponse
+	8, // 11: MoviesService.GetAllMoviesByIds:output_type -> GetAllMoviesByIdsResponse
+	8, // [8:12] is the sub-list for method output_type
+	4, // [4:8] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_proto_movies_proto_init() }
@@ -430,7 +528,7 @@ func file_proto_movies_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_movies_proto_rawDesc), len(file_proto_movies_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

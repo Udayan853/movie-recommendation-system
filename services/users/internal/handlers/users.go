@@ -85,7 +85,7 @@ func (u *UserServiceImplementation) GetMoviesLikedByFriends(ctx context.Context,
 		return nil, err
 	}
 
-	movieIds, ok := movieIdsMap["movies_liked"]
+	movieIds, ok := movieIdsMap["recommended_movies"]
 	if !ok{
 		movieIds = []int32{}
 	}

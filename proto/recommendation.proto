@@ -1,6 +1,6 @@
 syntax="proto3";
 
-option go_package="./pkg/pb/recommendation";
+option go_package="github.com/Udayan853/movie-recommendation-system/pkg/pb/recommendation";
 
 import "proto/movies.proto";
 
@@ -14,4 +14,4 @@ message GetRecommendationForUserResponse{
 
 service RecommendationService{
   rpc GetRecommendation(GetRecommendationForUserRequest) returns (GetRecommendationForUserResponse);
-}
+}	

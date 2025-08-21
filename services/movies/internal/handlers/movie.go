@@ -83,6 +83,29 @@ func (m *MovieServiceImplementation) CreateMovie(ctx context.Context, r *movies.
 	return &response, nil
 }
 
+func (m *MovieServiceImplementation) GetAllMoviesByIds(ctx context.Context, r *movies.GetAllMoviesByIdsRequest) (*movies.GetAllMoviesByIdsResponse, error){
+	result, err := m.DB.GetAllMoviesByIds(ctx, r.GetIds())
+	if err != nil{
+		return nil, err
+	}
+
+	allMovies := make([]*movies.Movie, len(result))
+	
+	for idx, curMovie := range result{
+		allMovies[idx] = &movies.Movie{
+			Id: int32(curMovie.ID),
+			Name: curMovie.Name,
+			Genre: curMovie.Genre,
+		}
+	}
+
+	response := movies.GetAllMoviesByIdsResponse{
+		Movies: allMovies,
+	}
+
+	return &response, nil
+}
+
 func NewMovieService(conf *config.Config, db *database.DBX) MovieServiceImplementation{
 	return MovieServiceImplementation{
 		Conf: conf,

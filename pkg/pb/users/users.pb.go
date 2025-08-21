@@ -707,7 +707,7 @@ const file_proto_users_proto_rawDesc = "" +
 	"\n" +
 	"FollowUser\x12\x12.FollowUserRequest\x1a\x13.FollowUserResponse\x125\n" +
 	"\n" +
-	"LikeAMovie\x12\x12.LikeAMovieRequest\x1a\x13.LikeAMovieResponseB\x0eZ\fpkg/pb/usersb\x06proto3"
+	"LikeAMovie\x12\x12.LikeAMovieRequest\x1a\x13.LikeAMovieResponseB?Z=github.com/Udayan853/movie-recommendation-system/pkg/pb/usersb\x06proto3"
 
 var (
 	file_proto_users_proto_rawDescOnce sync.Once
