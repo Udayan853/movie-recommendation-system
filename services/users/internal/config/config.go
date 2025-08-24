@@ -6,17 +6,23 @@ import (
 )
 
 type Config struct{
-	USERS_HOST string
+	USERS_BIND_ADDR string
 	USERS_PORT string
-	MONGO_URL string
+	MONGO_USERNAME string
+	MONGO_PASSWORD string
+	MONGO_HOST string
+	MONGO_PORT string
 	Logger *slog.Logger
 }
 
 func Load() *Config{
 	conf := Config{
-		USERS_HOST: os.Getenv("USERS_HOST"),
+		USERS_BIND_ADDR: os.Getenv("USERS_BIND_ADDR"),
 		USERS_PORT: os.Getenv("USERS_PORT"),
-		MONGO_URL: os.Getenv("MONGO_URL"),
+		MONGO_USERNAME: os.Getenv("MONGO_USERNAME"),
+		MONGO_HOST: os.Getenv("MONGO_HOST"),
+		MONGO_PORT: os.Getenv("MONGO_PORT"),
+		MONGO_PASSWORD: os.Getenv("MONGO_PASSWORD"),
 		Logger: slog.New(slog.NewJSONHandler(os.Stdout, nil)),
 	}
 

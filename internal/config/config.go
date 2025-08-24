@@ -6,7 +6,7 @@ import (
 )
 
 type Config struct{
-	API_GATEWAY_HOST string
+	API_GATEWAY_BIND_ADDR string
 	API_GATEWAY_PORT string
 	MOVIES_HOST string
 	MOVIES_PORT string
@@ -19,7 +19,7 @@ type Config struct{
 
 func Load() *Config{
 	conf := &Config{
-		API_GATEWAY_HOST: os.Getenv("API_GATEWAY_HOST"),
+		API_GATEWAY_BIND_ADDR: os.Getenv("API_GATEWAY_BIND_ADDR"),
 		API_GATEWAY_PORT: os.Getenv("API_GATEWAY_PORT"),
 		MOVIES_HOST: os.Getenv("MOVIES_HOST"),
 		MOVIES_PORT: os.Getenv("MOVIES_PORT"),

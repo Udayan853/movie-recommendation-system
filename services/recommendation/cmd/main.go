@@ -13,8 +13,8 @@ func main(){
 
 	recommendation.RegisterRecommendationServiceServer(applicationServer, &srv.RecommendationServiceImplementation)
 
-	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", srv.Conf.RECOMMENDATION_HOST, "PORT", srv.Conf.RECOMMENDATION_PORT)
-	lis, err := net.Listen("tcp", srv.Conf.RECOMMENDATION_HOST + ":" + srv.Conf.RECOMMENDATION_PORT)
+	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", srv.Conf.RECOMMENDATION_BIND_ADDR, "PORT", srv.Conf.RECOMMENDATION_PORT)
+	lis, err := net.Listen("tcp", srv.Conf.RECOMMENDATION_BIND_ADDR + ":" + srv.Conf.RECOMMENDATION_PORT)
 	if err != nil{
 		panic(err)
 	}

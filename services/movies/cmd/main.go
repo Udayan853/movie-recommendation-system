@@ -13,8 +13,8 @@ func main(){
 
 	movies.RegisterMoviesServiceServer(applicationServer, &srv.MovieServiceImplementation)
 
-	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", "localhost", "PORT", "50051")
-	lis, err := net.Listen("tcp", srv.Conf.MOVIES_HOST + ":" + srv.Conf.MOVIES_PORT)
+	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", srv.Conf.MOVIES_BIND_ADDR, "PORT", srv.Conf.MOVIES_PORT)
+	lis, err := net.Listen("tcp", srv.Conf.MOVIES_BIND_ADDR + ":" + srv.Conf.MOVIES_PORT)
 	if err != nil{
 		panic(err)
 	}

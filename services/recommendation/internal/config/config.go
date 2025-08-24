@@ -6,7 +6,7 @@ import (
 )
 
 type Config struct{
-	RECOMMENDATION_HOST string
+	RECOMMENDATION_BIND_ADDR string
 	RECOMMENDATION_PORT string
 	MOVIES_HOST string
 	MOVIES_PORT string
@@ -17,7 +17,7 @@ type Config struct{
 
 func Load() *Config{
 	conf := &Config{
-		RECOMMENDATION_HOST: os.Getenv("RECOMMENDATION_HOST"),
+		RECOMMENDATION_BIND_ADDR: os.Getenv("RECOMMENDATION_BIND_ADDR"),
 		RECOMMENDATION_PORT: os.Getenv("RECOMMENDATION_PORT"),
 		USERS_HOST: os.Getenv("USERS_HOST"),
 		USERS_PORT: os.Getenv("USERS_PORT"),

@@ -13,8 +13,8 @@ func main(){
 
 	users.RegisterUserServiceServer(applicationServer, &srv.UserServiceImplementation)
 
-	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", srv.Conf.USERS_HOST, "PORT", srv.Conf.USERS_PORT)
-	lis, err := net.Listen("tcp", srv.Conf.USERS_HOST + ":" + srv.Conf.USERS_PORT)
+	srv.Conf.Logger.Info("Starting movies grpc server", "HOST", srv.Conf.USERS_BIND_ADDR, "PORT", srv.Conf.USERS_PORT)
+	lis, err := net.Listen("tcp", srv.Conf.USERS_BIND_ADDR + ":" + srv.Conf.USERS_PORT)
 	if err != nil{
 		panic(err)
 	}

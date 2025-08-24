@@ -16,7 +16,8 @@ type DBX struct{
 func New(conf *config.Config) *DBX{
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
-	client, err := mongo.Connect(options.Client().ApplyURI(conf.MONGO_URL))
+	dbUri := "mongodb://" + conf.MONGO_USERNAME + ":" + conf.MONGO_PASSWORD + "@" + conf.MONGO_HOST + ":" + conf.MONGO_PORT
+	client, err := mongo.Connect(options.Client().ApplyURI(dbUri))
 	if err != nil{
 		panic(err)
 	}
