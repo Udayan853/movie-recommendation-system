@@ -7,6 +7,6 @@ RUN go build -o users services/users/cmd/main.go
 
 FROM alpine:latest
 
-COPY --from=build_stage /app .
+COPY --from=build_stage /app/users .
 CMD ["./users"]
 

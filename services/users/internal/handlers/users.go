@@ -1,17 +1,13 @@
 package handlers
 
 import (
-	"errors"
 	"context"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/users"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/database"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/config"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/utils"
-)
-
-var (
-	ErrBadRequest error = errors.New("Invalid request fields")
-	ErrInvalidId error = errors.New("Invalid Object Id")
 )
 
 type UserServiceImplementation struct{
@@ -22,12 +18,16 @@ type UserServiceImplementation struct{
 
 func (u *UserServiceImplementation) CreateUser(ctx context.Context, r *users.CreateUserRequest) (*users.CreateUserResponse, error){
 	if r.GetName() == "" || r.GetEmail() == ""{
-		return nil, ErrBadRequest
+		return nil, status.Error(codes.InvalidArgument, codes.InvalidArgument.String())
 	}
 
 	user, err := u.DB.InsertUser(ctx, r.GetName(), r.GetEmail())
 	if err != nil{
-		return nil, err
+		if utils.IsDuplicateKey(err){
+			return nil, status.Error(codes.AlreadyExists, codes.AlreadyExists.String())
+		} else{
+			return nil, status.Errorf(codes.Internal, "%v", err)
+		}
 	}
 
 	response := users.CreateUserResponse{
@@ -40,7 +40,7 @@ func (u *UserServiceImplementation) CreateUser(ctx context.Context, r *users.Cre
 func (u *UserServiceImplementation) GetUserById(ctx context.Context, r *users.GetUserByIdRequest) (*users.GetUserByIdResponse, error){
 	user, err := u.DB.GetUserByID(ctx, r.GetId())
 	if err != nil{
-		return nil, err
+		return nil, status.Error(codes.NotFound, codes.NotFound.String())
 	}
 
 	response := users.GetUserByIdResponse{
@@ -53,7 +53,7 @@ func (u *UserServiceImplementation) GetUserById(ctx context.Context, r *users.Ge
 func (u *UserServiceImplementation) GetAllUsers(ctx context.Context, r *users.GetAllUsersRequest) (*users.GetAllUsersResponse, error){	
 	usersDB, err := u.DB.GetAllUsers(ctx, r.GetLimit())
 	if err != nil{
-		return nil, err
+		return nil, status.Errorf(codes.Internal, "%v", err)
 	}
 
 	usersPB := make([]*users.User, len(usersDB))
@@ -82,7 +82,7 @@ func (u *UserServiceImplementation) LikeAMovie(ctx context.Context, r *users.Lik
 func (u *UserServiceImplementation) GetMoviesLikedByFriends(ctx context.Context, r *users.GetMoviesLikedByFriendsRequest) (*users.GetMoviesLikedByFriendsResponse, error){	
 	movieIdsMap, err := u.DB.GetMoviesLikedByFriends(ctx, r.GetId())
 	if err != nil{
-		return nil, err
+		return nil, status.Errorf(codes.Internal, "%v", err)
 	}
 
 	movieIds, ok := movieIdsMap["recommended_movies"]

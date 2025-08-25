@@ -7,5 +7,5 @@ RUN go build -o movies services/movies/cmd/main.go
 
 FROM alpine:latest
 
-COPY --from=build_stage /app .
+COPY --from=build_stage /app/movies .
 CMD ["./movies"]

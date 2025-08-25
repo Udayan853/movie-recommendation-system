@@ -12,13 +12,15 @@ type DBX struct{
 
 func New(conf *config.Config) *DBX{
 	dbUri := "postgres://" + conf.POSTGRES_USER + ":" + conf.POSTGRES_PASSWORD + "@" + conf.POSTGRES_HOST + ":" + conf.POSTGRES_PORT + "/" + conf.POSTGRES_DB + "?sslmode=disable" 
-	db, err := gorm.Open(postgres.Open(dbUri), &gorm.Config{})
+	db, err := gorm.Open(postgres.Open(dbUri), &gorm.Config{TranslateError: true})
 	if err != nil{
 		panic(err)
 	}	
 	if err = db.AutoMigrate(&Movie{}); err != nil{
 		panic(err)
 	}
+
+	conf.Logger.Info("[*] Database connection established")
 
 	return &DBX{
 		Queries: db,

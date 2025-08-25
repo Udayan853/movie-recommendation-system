@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/users"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/database"
 )
@@ -20,4 +21,15 @@ func ToPBUser(usr *database.User) *users.User{
 	}
 
 	return &result
+}
+
+func IsDuplicateKey(err error) bool {
+    if writeException, ok := err.(mongo.WriteException); ok {
+        for _, we := range writeException.WriteErrors {
+            if we.Code == 11000 {
+                return true
+            }
+        }
+    }
+    return false
 }

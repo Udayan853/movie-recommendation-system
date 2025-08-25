@@ -7,5 +7,5 @@ RUN go build -o recommendation services/recommendation/cmd/main.go
 
 FROM alpine:latest
 
-COPY --from=build_stage /app .
+COPY --from=build_stage /app/recommendation .
 CMD ["./recommendation"]

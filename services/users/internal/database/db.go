@@ -3,6 +3,7 @@ package database
 import (
 	"time"
 	"context"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"go.mongodb.org/mongo-driver/v2/mongo/readpref"
@@ -31,8 +32,23 @@ func New(conf *config.Config) *DBX{
 		panic(err)
 	}
 
+	err = createIndexOnEmail(ctx, userCollection)
+	if err != nil{
+		panic(err)
+	}
+
 	conf.Logger.Info("[*] Database connection established")
 	return &DBX{
 		UserCollection: userCollection,
 	}
+}
+
+func createIndexOnEmail(ctx context.Context, userCollection *mongo.Collection) error{
+	indexModel := mongo.IndexModel{
+		Keys: bson.M{"email" : 1},
+		Options: options.Index().SetUnique(true),
+	}
+
+	_, err := userCollection.Indexes().CreateOne(ctx, indexModel)
+	return err
 }
