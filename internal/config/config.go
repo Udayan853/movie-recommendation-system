@@ -14,6 +14,7 @@ type Config struct{
 	USERS_PORT string
 	RECOMMENDATION_HOST string
 	RECOMMENDATION_PORT string
+	JWT_SECRET string
 	Logger *slog.Logger
 }
 
@@ -27,6 +28,7 @@ func Load() *Config{
 		USERS_PORT: os.Getenv("USERS_PORT"),
 		RECOMMENDATION_HOST: os.Getenv("RECOMMENDATION_HOST"),
 		RECOMMENDATION_PORT: os.Getenv("RECOMMENDATION_PORT"),
+		JWT_SECRET: os.Getenv("JWT_SECRET"),
 		Logger: slog.New(slog.NewJSONHandler(os.Stdout, nil)),
 	}
 

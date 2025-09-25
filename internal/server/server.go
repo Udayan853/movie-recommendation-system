@@ -37,5 +37,6 @@ func (s *Server) registerRoutes(){
 	routes.RegisterRecommendationRoute(s.Mux, s.Conf, s.rClient)
 	routes.RegisterUsersRoute(s.Mux, s.Conf, s.uClient)	
 	routes.RegisterMoviesRoute(s.Mux, s.Conf, s.mClient)	
+	routes.RegisterAuthRoute(s.Mux, s.Conf, s.uClient)
 	routes.RegisterSystemRoute(s.Mux, s.Conf)
 }

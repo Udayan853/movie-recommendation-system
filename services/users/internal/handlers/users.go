@@ -8,6 +8,7 @@ import (
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/database"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/config"
 	"github.com/Udayan853/movie-recommendation-system/services/users/internal/utils"
+	"github.com/Udayan853/movie-recommendation-system/services/users/internal/auth"
 )
 
 type UserServiceImplementation struct{
@@ -17,11 +18,11 @@ type UserServiceImplementation struct{
 }
 
 func (u *UserServiceImplementation) CreateUser(ctx context.Context, r *users.CreateUserRequest) (*users.CreateUserResponse, error){
-	if r.GetName() == "" || r.GetEmail() == ""{
+	if r.GetName() == "" || r.GetEmail() == "" || r.GetPassword() == ""{
 		return nil, status.Error(codes.InvalidArgument, codes.InvalidArgument.String())
 	}
 
-	user, err := u.DB.InsertUser(ctx, r.GetName(), r.GetEmail())
+	user, err := u.DB.InsertUser(ctx, r.GetName(), r.GetEmail(), r.GetPassword())
 	if err != nil{
 		if utils.IsDuplicateKey(err){
 			return nil, status.Error(codes.AlreadyExists, codes.AlreadyExists.String())
@@ -104,6 +105,29 @@ func (u *UserServiceImplementation) FollowUser(ctx context.Context, r *users.Fol
 		Success: success,
 	}
 
+	return &response, nil
+}
+
+func (u *UserServiceImplementation) Login(ctx context.Context, r *users.LoginRequest) (*users.LoginResponse, error){
+	user, err := u.DB.GetUserByEmail(ctx, r.GetEmail())
+	if err != nil{
+		return nil, status.Error(codes.NotFound, codes.NotFound.String())
+	}
+
+	err = auth.CheckPasswordHash(r.GetPassword(), user.Password)
+	if err != nil{
+		return nil, status.Errorf(codes.Unauthenticated, "%v", err)
+	}
+
+    token, err := auth.MakeJWT(user.Id, u.Conf.JWT_SECRET)
+	if err != nil{
+		return nil, status.Errorf(codes.Unauthenticated, "%v", err)
+	}
+
+	response := users.LoginResponse{
+		Token: token,
+	}
+	
 	return &response, nil
 }
 

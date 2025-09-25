@@ -6,11 +6,12 @@ import (
 )
  
 type User struct{
-	Id bson.ObjectID          `bson:"_id,omitempty"`
-	Name string               `bson:"name"`
-	Email string              `bson:"email"`
-	FollowsId []bson.ObjectID `bson:"follows_id"`
-	MoviesLiked []int32       `bson:"movies_liked"`
-	CreatedAt time.Time       `bson:"created_at"`
-	UpdatedAt time.Time       `bson:"updated_at"`
+	Id          bson.ObjectID   `bson:"_id,omitempty"`
+	Name        string          `bson:"name"`
+	Email       string          `bson:"email"`
+	Password    string          `bson:"password"`
+	FollowsId   []bson.ObjectID `bson:"follows_id"`
+	MoviesLiked []int32         `bson:"movies_liked"`
+	CreatedAt   time.Time       `bson:"created_at"`
+	UpdatedAt   time.Time       `bson:"updated_at"`
 }

@@ -6,6 +6,7 @@ import (
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/users"
 	"github.com/Udayan853/movie-recommendation-system/internal/utils"
 	"github.com/Udayan853/movie-recommendation-system/internal/config"
+	"github.com/Udayan853/movie-recommendation-system/internal/middleware"
 )
 
 type UserHandler struct{
@@ -53,5 +54,5 @@ func RegisterUsersRoute(mux *http.ServeMux, conf *config.Config, uClient users.U
 	}
 
 	mux.HandleFunc("POST /api/users", userHandler.CreateUser)
-	mux.HandleFunc("GET /api/users/{userId}", userHandler.GetUserById)
+	mux.Handle("GET /api/users/{userId}", middleware.AuthenticateUser(http.HandlerFunc(userHandler.GetUserById), conf))
 }

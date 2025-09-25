@@ -7,6 +7,7 @@ import (
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/movies"
 	"github.com/Udayan853/movie-recommendation-system/internal/utils"
 	"github.com/Udayan853/movie-recommendation-system/internal/config"
+	"github.com/Udayan853/movie-recommendation-system/internal/middleware"
 )
 
 type MoviesHandler struct{
@@ -82,7 +83,7 @@ func RegisterMoviesRoute(mux *http.ServeMux, conf *config.Config, mClient movies
 		mClient: mClient,
 	}
 
-	mux.HandleFunc("GET /api/movies", moviesHandler.getMovies)
-	mux.HandleFunc("GET /api/movies/{movieId}", moviesHandler.getMovieById)
-	mux.HandleFunc("POST /api/movies", moviesHandler.createMovie)
+	mux.Handle("GET /api/movies", middleware.AuthenticateUser(http.HandlerFunc(moviesHandler.getMovies), conf))
+	mux.Handle("GET /api/movies/{movieId}", middleware.AuthenticateUser(http.HandlerFunc(moviesHandler.getMovieById), conf))
+	mux.Handle("POST /api/movies",middleware.AuthenticateUser(http.HandlerFunc(moviesHandler.createMovie), conf))
 }

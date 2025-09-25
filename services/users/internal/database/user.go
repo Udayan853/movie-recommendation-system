@@ -7,17 +7,25 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"github.com/Udayan853/movie-recommendation-system/services/users/internal/auth"
 )
 
-func (d *DBX) InsertUser(ctx context.Context, name string, email string) (*User, error){
+func (d *DBX) InsertUser(ctx context.Context, name string, email string, password string) (*User, error){
+	hashedPassword, err := auth.HashPasswordWithCost(password, 10) 
+	if err != nil{
+		return nil, err
+	}
+
 	user := User{
 		Name: name,
 		Email: email,
+		Password: hashedPassword,
 		FollowsId: []bson.ObjectID{},
 		MoviesLiked: []int32{},
 		CreatedAt: time.Now(),
 		UpdatedAt: time.Now(),
 	}
+
 	res, err := d.UserCollection.InsertOne(ctx, user)
 	if err != nil{
 		return nil, err
@@ -29,6 +37,16 @@ func (d *DBX) InsertUser(ctx context.Context, name string, email string) (*User,
 	}
 
 	user.Id = id
+	return &user, nil
+}
+
+func (d *DBX) GetUserByEmail(ctx context.Context, email string) (*User, error){
+	res := d.UserCollection.FindOne(ctx, bson.M{ "email" : email })
+	user := User{}
+	if err := res.Decode(&user); err != nil{
+		return nil, err
+	}
+
 	return &user, nil
 }
 

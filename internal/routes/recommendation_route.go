@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"github.com/Udayan853/movie-recommendation-system/internal/utils"
 	"github.com/Udayan853/movie-recommendation-system/internal/config"
+	"github.com/Udayan853/movie-recommendation-system/internal/middleware"
 	"github.com/Udayan853/movie-recommendation-system/pkg/pb/recommendation"
 )
 
@@ -39,6 +40,6 @@ func RegisterRecommendationRoute(mux *http.ServeMux, conf *config.Config, rClien
 		rClient: rClient,
 	}
 
-	mux.HandleFunc("POST /api/recommendations", recommendationHandler.getRecommendations)
+	mux.Handle("POST /api/recommendations", middleware.AuthenticateUser(http.HandlerFunc(recommendationHandler.getRecommendations), conf))
 }
 

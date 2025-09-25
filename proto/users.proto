@@ -6,8 +6,9 @@ message User{
   string id = 1;
   string name = 2;
   string email = 3;
-  repeated int32 movies_liked = 4;
-  repeated string follows_id = 5;
+  string password = 4;
+  repeated int32 movies_liked = 5;
+  repeated string follows_id = 6;
 }
 
 message GetAllUsersRequest{ 
@@ -38,6 +39,7 @@ message GetMoviesLikedByFriendsResponse{
 message CreateUserRequest{
   string name = 1;
   string email = 2;
+  string password = 3;
 }
 
 message CreateUserResponse{
@@ -62,6 +64,16 @@ message FollowUserResponse{
   bool success = 1;
 }
 
+message LoginRequest{
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse{
+  string token = 1;
+  bool success = 2;
+}
+
 service UserService{
   rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
   rpc GetAllUsers(GetAllUsersRequest) returns (GetAllUsersResponse);
@@ -69,4 +81,5 @@ service UserService{
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
   rpc FollowUser(FollowUserRequest) returns (FollowUserResponse);
   rpc LikeAMovie(LikeAMovieRequest) returns (LikeAMovieResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
 }
